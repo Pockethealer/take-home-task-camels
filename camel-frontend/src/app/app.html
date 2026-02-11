@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <h2>Teve Nyilvántartó</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div class="card p-3 mb-4 shadow-sm">
+    <h4>{{ editingId ? 'Teve szerkesztése' : 'Új teve hozzáadása' }}</h4>
+    <form [formGroup]="camelForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Név:</label>
+        <input type="text" formControlName="name" class="form-control"
+          [class.is-invalid]="camelForm.get('name')?.invalid && camelForm.get('name')?.touched">
+        <div class="invalid-feedback">Név kötelező (min. 2 karakter).</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Púpok száma (1 vagy 2):</label>
+        <input type="number" formControlName="humpCount" class="form-control"
+          [class.is-invalid]="camelForm.get('humpCount')?.invalid && camelForm.get('humpCount')?.touched">
+        <div class="invalid-feedback">Csak 1 vagy 2 lehet.</div>
+
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="camelForm.invalid">Mentés</button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="resetForm()" *ngIf="editingId">Mégse</button>
+    </form>
+  </div>
+
+  <table class="table table-striped table-hover shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>Név</th>
+        <th>Púpok</th>
+        <th>Művelet</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let camel of camels">
+        <td>{{ camel.name }}</td>
+        <td>{{ camel.humpCount }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning" (click)="edit(camel)">Szerkesztés</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
